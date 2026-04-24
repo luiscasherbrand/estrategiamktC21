@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Estrategia de Marketing y Ventas – Century 21 Inova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #111827;
+      --bg-card: rgba(17, 24, 39, 0.6);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-gold: #d4af37;
+      --accent-gold-light: #f4d03f;
+      --accent-navy: #1e3a5f;
+      --border-subtle: rgba(212, 175, 55, 0.2);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+      --spacing-section: clamp(3rem, 6vw, 5rem);
+      --spacing-card: clamp(1.5rem, 3vw, 2.5rem);
+      --radius-elegant: 16px;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+
+    html { 
+      scroll-behavior: smooth; 
+      font-size: 16px;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-primary) 0%, #0f172a 100%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.8;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Background Pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(30, 58, 95, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 4vw, 3rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Elegante */
+    header {
+      text-align: center;
+      padding: clamp(4rem, 10vw, 7rem) 0 clamp(3rem, 6vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      background: linear-gradient(135deg, var(--accent-gold-light) 0%, var(--accent-gold) 50%, #b8941f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      position: relative;
+    }
+
+    header p {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      max-width: 650px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    header p::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+      margin: 1.5rem auto 0;
+    }
+
+    /* Navegación Sticky con Glassmorphism */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.2rem 0;
+      transition: var(--transition-smooth);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: clamp(0.75rem, 1.4vw, 0.85rem);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover, nav a:focus { 
+      color: var(--accent-gold-light); 
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    nav a:hover::before {
+      width: 80%;
+    }
+
+    /* Secciones */
+    section {
+      margin: var(--spacing-section) 0;
+      scroll-margin-top: 100px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400;
+      color: var(--accent-gold);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 500;
+      margin: 2.5rem 0 1.2rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    h4 {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 600;
+      margin: 1.5rem 0 0.8rem;
+      color: var(--accent-gold-light);
+      letter-spacing: 0.03em;
+    }
+
+    p, li, td, th { 
+      line-height: 1.9; 
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 1.7vw, 1.05rem);
+    }
+
+    ul, ol { 
+      padding-left: 1.5rem; 
+      margin-bottom: 1.5rem; 
+    }
+
+    li { 
+      margin-bottom: 0.6rem;
+      position: relative;
+    }
+
+    ul li::marker {
+      color: var(--accent-gold);
+    }
+
+    /* Divider Elegante */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.3), transparent);
+      margin: 4rem 0;
+      position: relative;
+    }
+
+    .divider::after {
+      content: '✦';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--accent-gold);
+      background: var(--bg-primary);
+      padding: 0 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Cards con Glassmorphism */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-elegant);
+      padding: var(--spacing-card);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.6;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft), var(--shadow-gold);
+      border-color: var(--border-subtle);
+    }
+
+    /* Script Blocks */
+    .script-block {
+      background: rgba(212, 175, 55, 0.05);
+      border-left: 3px solid var(--accent-gold);
+      padding: 1.5rem;
+      border-radius: 0 var(--radius-elegant) var(--radius-elegant) 0;
+      margin: 1.2rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .script-block::before {
+      content: 'GUION';
+      position: absolute;
+      top: -0.7rem;
+      left: 1rem;
+      background: var(--bg-card);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.65rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    /* Tablas Sofisticadas */
+    .table-wrapper { 
+      overflow-x: auto; 
+      -webkit-overflow-scrolling: touch; 
+      margin: 1.5rem 0 2.5rem; 
+      border-radius: var(--radius-elegant); 
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 500px;
+      font-size: clamp(0.9rem, 1.8vw, 0.95rem);
+      background: var(--bg-card);
+    }
+
+    th, td {
+      padding: 1.2rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    th { 
+      background: rgba(212, 175, 55, 0.1); 
+      font-weight: 600; 
+      color: var(--accent-gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+    }
+
+    tr:last-child td { 
+      border-bottom: none; 
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Copy Blocks */
+    .copy-block {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.8) 0%, rgba(30, 58, 95, 0.4) 100%);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+      border-radius: var(--radius-elegant);
+      margin: 1.5rem 0;
+      position: relative;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .copy-block::before {
+      content: "COPY OPTIMIZADO";
+      position: absolute;
+      top: -0.8rem;
+      left: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      padding: 0.3rem 1rem;
+      font-size: 0.7rem;
+      color: var(--bg-primary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 20px;
+      font-family: var(--font-sans);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .highlight { 
+      color: var(--accent-gold-light); 
+      font-weight: 500; 
+      font-size: 1.1em;
+    }
+
+    .cta-note { 
+      color: var(--accent-gold); 
+      font-weight: 500; 
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .emoji { 
+      font-style: normal; 
+      display: inline-block;
+      margin: 0 0.2em;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 3rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      border-top: 1px solid var(--border-card);
+      margin-top: 5rem;
+      position: relative;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul { 
+        justify-content: flex-start; 
+        overflow-x: auto; 
+        padding-bottom: 0.5rem; 
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      nav a { 
+        white-space: nowrap; 
+      }
+      
+      .container { 
+        padding: 0 1.2rem; 
+      }
+      
+      h2 { 
+        padding-bottom: 0.8rem;
+      }
+      
+      .card, .script-block, .copy-block { 
+        padding: 1.5rem; 
+      }
+      
+      .copy-block {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media print {
+      body { 
+        background: #fff; 
+        color: #000; 
+      }
+      
+      nav { 
+        display: none; 
+      }
+      
+      .container { 
+        max-width: 100%; 
+        padding: 0; 
+      }
+      
+      section { 
+        page-break-inside: avoid; 
+      }
+      
+      a { 
+        text-decoration: none; 
+        color: #000; 
+      }
+      
+      .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+
+    /* Animaciones adicionales */
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    .card:hover::before {
+      animation: shimmer 3s linear infinite;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      background-size: 1000px 2px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>📘 PRESENTACIÓN EJECUTIVA: ESTRATEGIA DE MARKETING Y VENTAS – CENTURY 21 INOVA</h1>
+    <p>Por Luis Arturo Casher<br>Brand Manager Growth Strategy</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#sec1">Sección I</a></li>
+    <li><a href="#sec2">Sección II</a></li>
+    <li><a href="#sec3">Sección III</a></li>
+    <li><a href="#sec4">Sección IV</a></li>
+    <li><a href="#sec5">Sección V</a></li>
+    <li><a href="#sec6">Sección VI</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <!-- SECCIÓN I -->
+  <section id="sec1">
+    <h2>📍 Sección I: Sector Primario – Estrategia de Venta de Portafolio (Cañadas)</h2>
+
+    <div class="card">
+      <h3>1. Selección de Propiedades para el contenido</h3>
+      <p style="margin-bottom: 1rem; font-style: italic; color: var(--text-muted);">Inventario de lo "más accesible" a lo "más espectacular":</p>
+      <ul>
+        <li><strong>Terreno (EB-VL1777):</strong> Inicia con "Construye la casa de tus sueños" ($6.9M).</li>
+        <li><strong>Casa Panorámica (EB-VC4059):</strong> El gancho visual por su jardín amplio ($14.9M).</li>
+        <li><strong>Casa frente al Golf (EB-UP5131):</strong> El factor ubicación premium ($16.6M).</li>
+        <li><strong>Terrenos frente al Golf (EB-UP5166):</strong> "La última oportunidad de inversión" ($21.08M).</li>
+        <li><strong>Residencia de Lujo (EB-UZ8140):</strong> El cierre con "broche de oro" frente al campo ($27.5M).</li>
+      </ul>
+
+      <h3>2. Industria, Objetivo, Buyer Persona</h3>
+      <ul>
+        <li><strong>Industria:</strong> Real Estate Premium (Las Cañadas – lifestyle + inversión)</li>
+        <li><strong>Objetivo:</strong> Generación de leads high-ticket calificados</li>
+        <li><strong>Buyer Persona:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>Empresario / Director (35–60 años)</li>
+            <li>Ya tiene vivienda → busca upgrade o inversión</li>
+            <li>Intereses: golf, networking, patrimonio, familia</li>
+            <li>Ticket psicológico cómodo: $12M – $30M+</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Video 1 (45s – versión CIERRE)</h3>
+      <div class="script-block">0–4s (Hook)
+"In En Las Cañadas, no todos pueden vivir en la cumbre… pero todos lo desean."
+👉 (Exclusión = atracción)
+
+4–10s (Terreno $6.9M)
+"Empieza desde $6.9M… construyendo exactamente lo que tu patrimonio necesita."
+👉 (Control + visión)
+
+10–18s (Casa panorámica $14.9M)
+"$14.9M por espacio, privacidad… y un jardín donde tu familia realmente vive."
+👉 (Familia + emoción real)
+
+18–26s (Casa golf $16.6M)
+"$16.6M frente al green… donde los negocios suceden sin agenda."
+👉 (Networking = dinero)
+
+26–34s (Terrenos golf $21M)
+"$21M en ubicación irrepetible… esto no es compra, es posicionamiento."
+👉 (Lenguaje de poder)
+
+34–42s (Residencia $27.5M)
+"$27.5M. Lista para habitar… porque tú ya no estás para empezar desde cero."
+👉 (estatus + velocidad)
+
+42–45s (CTA HIGH TICKET)
+"Si sabes por qué Las Cañadas… escríbeme 'GOLF' y te envío solo las opciones que hacen sentido para ti."
+👉 🔥 FILTRO INTELIGENTE</div>
+
+      <h4>🧠 ¿Por qué esto convierte más?</h4>
+      <ul>
+        <li>No explicas → seleccionas</li>
+        <li>No vendes → posicionas</li>
+        <li>No muestras todo → haces que te busquen</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6. KPIs Inmobiliarios Esperados</h3>
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">Awareness</h4>
+      <ul>
+        <li>CTR esperado: 1.2% – 2% (arriba de benchmark)</li>
+        <li>CPC estimado: $1.5–$3 USD</li>
+      </ul>
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">Conversión</h4>
+      <ul>
+        <li>CPL estimado: $5–$12 USD (pero calificado)</li>
+        <li>% leads calificados: 30–50% (vs 10% típico)</li>
+      </ul>
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">Cierre</h4>
+      <ul>
+        <li>Conversión real: 2–5% en high-ticket</li>
+        <li>Ticket promedio: $15M+</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>7. ROI / ROAS Estimado</h3>
+      <p style="margin-bottom: 1rem;"><strong>Escenario óptimo ($800 USD pauta):</strong></p>
+      <ul>
+        <li>Leads: 80–120</li>
+        <li>Leads calificados: 30–50</li>
+        <li>Cierres: 1–2 propiedades</li>
+      </ul>
+      <p class="cta-note">👉 ROI brutal por ticket alto</p>
+    </div>
+
+    <div class="card">
+      <h3>8. Escenarios Financieros</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Escenario</th>
+              <th>Inversión</th>
+              <th>Leads</th>
+              <th>Cierres</th>
+              <th>ROI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Mínimo</td><td>$500 USD</td><td>50</td><td>0–1</td><td>Medio</td></tr>
+            <tr><td>Óptimo</td><td>$800–$1,000 USD</td><td>80–120</td><td>1–2</td><td>Alto</td></tr>
+            <tr><td>Agresivo</td><td>$1,500+ USD</td><td>150+</td><td>2–3</td><td>Muy alto</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>9. Copys Optimizados (VERSIÓN CIERRE)</h3>
+      <p style="margin-bottom: 1rem; font-style: italic;">Instagram / Ads (High Ticket Real)</p>
+      <div class="copy-block">
+        "Hay lugares donde compras una casa…
+y otros donde defines tu siguiente nivel."
+
+Las Cañadas no es para todos.
+Y eso es exactamente el punto.
+
+Desde $6.9M hasta $27.5M, este portafolio está diseñado para:
+✔ Quien entiende plusvalía
+✔ Quien valora privacidad
+✔ Quien juega a largo plazo
+
+Si sabes por qué esta zona importa…
+Escríbeme "GOLF" y te comparto únicamente las opciones que encajan contigo.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Segundo Video (Portafolio Completo – 45s)</h3>
+      <p style="margin-bottom: 1.5rem;">Mantengo tu estructura psicológica (que está MUY bien), pero ahora integramos las 5 propiedades sin romper el flujo:</p>
+      <div class="script-block">0–6s (Hook emocional – se mantiene tu línea)
+🎥 Golf slow motion
+🗣️ "Hay decisiones que no se toman en cualquier lugar…"
+
+6–12s (Contexto aspiracional)
+🎥 Caminata + vistas
+🗣️ "Se toman con tiempo, perspectiva… y en el entorno correcto."
+
+12–18s (Anclaje + apertura portafolio)
+🎥 Casa terminada + transición a terreno
+🗣️ "En Las Cañadas, las propiedades terminadas superan los $22 millones…"
+
+18–26s (Terreno $6.9M – entrada estratégica)
+🎥 Terreno (EB-VL1777)
+🗣️ "Pero puedes empezar desde $6.9M… construyendo exactamente lo que buscas."
+
+26–32s (Casa panorámica $14.9M – emocional familiar)
+🎥 Jardín / vista (EB-VC4059)
+🗣️ "O dar el paso a una residencia con espacio, vistas… y privacidad real para tu familia."
+
+32–37s (Casa golf $16.6M – negocios)
+🎥 Campo de golf (EB-UP5131)
+🗣️ "Donde vivir también conecta con tu estilo de vida… y tus relaciones."
+
+37–41s (Terrenos premium $21M – inversión)
+🎥 Lotes frente al golf (EB-UP5166)
+🗣️ "O asegurar una ubicación que, simplemente, ya no se repite."
+
+41–45s (Residencia $27.5M + CTA)
+🎥 Residencia lujo (EB-UZ8140)
+🗣️ "Y para quien busca algo listo… también hay opciones que lo tienen todo."
+
+🎯 CTA:
+"Si estás evaluando Las Cañadas, escríbeme 'CAÑADAS' y te comparto lo que realmente hace sentido para ti."</div>
+
+      <h4>🧠 ¿QUÉ TIENEN DE DIFERENTE AMBOS GUIONES POR QUÉ?</h4>
+      <ul style="margin-top: 1rem;">
+        <li><strong style="color: var(--accent-gold);">PRIMERO:</strong> Mensaje fuerte → pero ligeramente soberbio | Enfoque en estatus</li>
+        <li><strong style="color: var(--accent-gold);">SEGUNDO:</strong> Mensaje elegante → pero igual de aspiracional | Enfoque en decisión inteligente</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>📅 Calendario de Contenido 30 Días — "Viviendo en la Cumbre del Éxito"</h3>
+      <p style="margin-bottom: 1.5rem;"><strong style="color: var(--accent-gold);">Secuencia narrativa del mes</strong></p>
+      <ul>
+        <li>Semana 1: deseo y posicionamiento</li>
+        <li>Semana 2: confianza y estilo de vida</li>
+        <li>Semana 3: intención de compra</li>
+        <li>Semana 4: conversión y citas privadas</li>
+      </ul>
+      <p class="cta-note" style="border-left: 3px solid var(--accent-gold); padding-left: 1rem; margin-top: 1.5rem;">
+        <strong>CTA madre del mes:</strong> "Si estás considerando vivir en Cañadas, escríbeme CUMBRE y te comparto opciones alineadas a tu perfil."
+      </p>
+
+      <h4 style="margin-top: 2.5rem;">Semana 1 — Que todos volteen a ver la campaña</h4>
+      <ul>
+        <li><strong>Día 1 — Manifiesto de campaña</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: presentar la serie y posicionarte como experto luxury.<br>
+        Escena: golf, entrada a Cañadas, vistas, calle arbolada.<br>
+        Hook: "Hay lugares que no se eligen por impulso…"<br>
+        Guion: "Hay lugares que no se eligen por impulso. Se eligen cuando buscas más calma, más espacio y una mejor forma de vivir. Bienvenido a Viviendo en la Cumbre del Éxito, una mirada distinta a Las Cañadas."<br>
+        CTA: "Si estás explorando esta zona, escríbeme CUMBRE."<br>
+        Conexión a venta: abre conversación sin vender; ideal para pauta de reconocimiento.</span></li>
+        
+        <li><strong>Día 2 — ¿Por qué Las Cañadas?</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: educar y justificar valor.<br>
+        Escena: club de golf, vialidades, seguridad, naturaleza.<br>
+        Hook: "Cañadas no compite solo por metros cuadrados…"<br>
+        Guion: "Cañadas no compite solo por metros cuadrados. Compite por entorno. Golf, montaña, seguridad, vistas y una vida que se siente más privada. Para muchas familias, eso vale más que una dirección."<br>
+        CTA: "Tengo opciones desde terreno hasta residencia lista para habitar."<br>
+        Conexión a venta: prepara al lead para entender tickets altos.</span></li>
+        
+        <li><strong>Día 3 — Momentos de familia</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: activar deseo emocional familiar.<br>
+        Escena: jardín, terraza, cocina, sala, niños/cena familiar si es posible.<br>
+        Hook: "Hay recuerdos que necesitan espacio para suceder…"<br>
+        Guion: "Hay recuerdos que necesitan espacio para suceder. Una comida larga. Una tarde sin prisa. Una casa donde la familia no solo vive… se reúne."<br>
+        CTA: "Si buscas algo familiar, pero con un toque premium, te comparto opciones."<br>
+        Conexión a venta: filtra familias compradoras, no curiosos.</span></li>
+        
+        <li><strong>Día 4 — Portafolio Cañadas: entrada inteligente</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: generar leads por oportunidad de entrada.<br>
+        Propiedad: Terreno EB-VL1777 — $6.9M.<br>
+        Hook: "En Cañadas, no siempre tienes que comprar la casa terminada…"<br>
+        Guion: "En Cañadas, no siempre tienes que comprar la casa terminada. A veces la mejor decisión es entrar con terreno y diseñar exactamente lo que quieres. Desde $6.9M, esta puede ser la base de tu siguiente proyecto familiar o patrimonial."<br>
+        CTA: "Escríbeme TERRENO y te mando ubicación y detalles."<br>
+        Conexión a venta: lead con presupuesto inicial alto, ideal para inversionistas o familias planeadoras.</span></li>
+        
+        <li><strong>Día 5 — Vistas panorámicas</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: vender emoción visual.<br>
+        Escena: drone, balcón, terraza, atardecer.<br>
+        Hook: "Hay vistas que cambian cómo termina tu día…"<br>
+        Guion: "Hay vistas que cambian cómo termina tu día. Llegar a casa, respirar, ver abierto… y sentir que tomaste una buena decisión."<br>
+        CTA: "Tengo opciones en Cañadas con vistas realmente especiales."<br>
+        Conexión a venta: remarketing emocional; excelente para quienes vieron el video del terreno.</span></li>
+        
+        <li><strong>Día 6 — Seguridad sin decir miedo</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: atraer familias high-ticket.<br>
+        Escena: acceso controlado, calles limpias, ambiente tranquilo.<br>
+        Hook: "La tranquilidad también es una forma de lujo."<br>
+        Guion: "La tranquilidad también es una forma de lujo. Vivir en un entorno cuidado, con acceso controlado y ambiente familiar, cambia la forma en la que disfrutas tu casa."<br>
+        CTA: "Si la seguridad es prioridad para tu familia, hablemos."<br>
+        Conexión a venta: convierte objeción emocional en razón de compra.</span></li>
+        
+        <li><strong>Día 7 — Recap aspiracional</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: consolidar campaña.<br>
+        Escena: clips de los días 1–6.<br>
+        Hook: "Cañadas no se explica en un solo video…"<br>
+        Guion: "Cañadas no se explica en un solo video. Se entiende en sus vistas, en sus calles, en su calma y en el tipo de vida que permite construir."<br>
+        CTA: "Esta semana te muestro las propiedades."<br>
+        Conexión a venta: crea expectativa para la semana 2.</span></li>
+      </ul>
+
+      <h4 style="margin-top: 2.5rem;">Semana 2 — Construir confianza y autoridad</h4>
+      <ul>
+        <li><strong>Día 8 — Club de golf</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: elevar lifestyle sin presumir.<br>
+        Escena: swing, carrito, green, terraza del club.<br>
+        Hook: "Algunas conversaciones no pasan en una oficina…"<br>
+        Guion: "Algunas conversaciones no pasan en una oficina. Pasan caminando, jugando, compartiendo tiempo. Vivir cerca del golf no es solo deporte; es estilo de vida."<br>
+        CTA: "Si el golf forma parte de tu vida, tengo opciones que hacen sentido."<br>
+        Conexión a venta: atrae perfil negocios/inversionista.</span></li>
+        
+        <li><strong>Día 9 — El Diente / outdoor</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: diferenciar Cañadas de otras zonas luxury.<br>
+        Escena: naturaleza, montaña, camino, outdoor.<br>
+        Hook: "No todo el lujo está dentro de una casa…"<br>
+        Guion: "No todo el lujo está dentro de una casa. A veces está en tener naturaleza cerca, salir a caminar, respirar distinto y volver a casa sin cruzar la ciudad."<br>
+        CTA: "Si buscas balance entre ciudad y naturaleza, Cañadas puede ser para ti."<br>
+        Conexión a venta: atrae compradores que valoran lifestyle, no solo ubicación.</span></li>
+        
+        <li><strong>Día 10 — Casa panorámica</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: empujar propiedad emocional.<br>
+        Propiedad: EB-VC4059 — $14.9M.<br>
+        Hook: "Esta no es una casa para vivir encerrado…"<br>
+        Guion: "Esta no es una casa para vivir encerrado. Es una residencia con amplitud, jardín y vistas que hacen que cada día se sienta más abierto. Para una familia que busca privacidad sin perder presencia."<br>
+        CTA: "Escríbeme PANORÁMICA y te mando ficha privada."<br>
+        Conexión a venta: lead directo por propiedad específica.</span></li>
+        
+        <li><strong>Día 11 — Colegios y familia</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: justificar compra por hijos/familia.<br>
+        Escena: trayectos, coche, calles, zonas cercanas.<br>
+        Hook: "Cuando tienes familia, no compras solo una casa…"<br>
+        Guion: "Cuando tienes familia, no compras solo una casa. Compras trayectos, seguridad, entorno, colegios y calidad de tiempo. Por eso Cañadas tiene tanto sentido para quienes están pensando a largo plazo."<br>
+        CTA: "Si estás buscando para tu familia, te ayudo a filtrar opciones."<br>
+        Conexión a venta: aumenta calidad del lead.</span></li>
+        
+        <li><strong>Día 12 — Acceso a Zapopan premium</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: romper objeción de distancia.<br>
+        Escena: salida de Cañadas, rutas, zonas premium.<br>
+        Hook: "Estar tranquilo no significa estar desconectado."<br>
+        Guion: "Estar tranquilo no significa estar desconectado. Desde Cañadas puedes vivir rodeado de naturaleza y seguir teniendo acceso a puntos clave de Zapopan. Esa combinación no es fácil de encontrar."<br>
+        CTA: "Si la ubicación te preocupa, te muestro opciones bien conectadas."<br>
+        Conexión a venta: reduce fricción antes de visita.</span></li>
+        
+        <li><strong>Día 13 — Casa frente al golf</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: presentar propiedad de alto deseo.<br>
+        Propiedad: EB-UP5131 — $16.6M.<br>
+        Hook: "Vivir frente al golf cambia la manera en la que usas tu casa."<br>
+        Guion: "Vivir frente al golf cambia la manera en la que usas tu casa. La vista, la calma, la privacidad y el entorno elevan cada espacio. Esta es una propiedad para quien busca algo más que ubicación."<br>
+        CTA: "Escríbeme GOLF y te comparto detalles."<br>
+        Conexión a venta: genera lead con intención alta.</span></li>
+        
+        <li><strong>Día 14 — Recap semana lifestyle</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: reforzar deseo.<br>
+        Hook: "Golf, naturaleza, familia, seguridad y vistas…"<br>
+        Guion: "Golf, naturaleza, familia, seguridad y vistas. Eso es lo que hace que Cañadas no sea solo una zona residencial, sino una forma distinta de vivir Zapopan."<br>
+        CTA: "La próxima semana te muestro las opciones con mayor potencial patrimonial."<br>
+        Conexión a venta: prepara semana de inversión.</span></li>
+      </ul>
+
+      <h4 style="margin-top: 2.5rem;">Semana 3 — Activar intención de compra</h4>
+      <ul>
+        <li><strong>Día 15 — Comparativo: terreno vs casa terminada</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: ayudar a decidir.<br>
+        Hook: "¿Qué conviene más en Cañadas: construir o comprar listo?"<br>
+        Guion: "Si quieres personalizar cada detalle, terreno. Si quieres disfrutar ya, casa terminada. En Cañadas tenemos ambas rutas, y la mejor depende de tu momento de vida."<br>
+        CTA: "Escríbeme RUTA y te digo cuál opción hace más sentido para ti."<br>
+        Conexión a venta: calificación natural.</span></li>
+        
+        <li><strong>Día 16 — Plusvalía elegante</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: atraer inversionistas.<br>
+        Hook: "Las buenas ubicaciones no se vuelven abundantes…"<br>
+        Guion: "Las buenas ubicaciones no se vuelven abundantes. En zonas consolidadas como Cañadas, el valor está en lo que ya no se puede replicar: vistas, entorno, club, seguridad y terreno."<br>
+        CTA: "Si estás evaluando inversión patrimonial, te comparto opciones."<br>
+        Conexión a venta: abre conversación financiera.</span></li>
+        
+        <li><strong>Día 17 — Terrenos frente al golf</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: empujar ticket $21M.<br>
+        Propiedad: EB-UP5166 — $21.08M.<br>
+        Hook: "Hay terrenos que no se compran por lo que son hoy…"<br>
+        Guion: "Hay terrenos que no se compran por lo que son hoy. Se compran por lo que permiten construir mañana. Frente al golf, con ubicación limitada, esta opción es para quien piensa en patrimonio."<br>
+        CTA: "Escríbeme FRENTE AL GOLF y te comparto disponibilidad."<br>
+        Conexión a venta: lead inversionista high-ticket.</span></li>
+        
+        <li><strong>Día 18 — Historia Cumbre: empresario/familia</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: humanizar el éxito.<br>
+        Escena: entrevista caminando por casa.<br>
+        Pregunta: "¿Qué buscabas cuando decidiste vivir aquí?"<br>
+        Guion intro: "No todos buscan lo mismo cuando cambian de casa. Algunos buscan espacio. Otros tranquilidad. Otros una nueva etapa."<br>
+        CTA: "Si estás en ese momento, puedo ayudarte a explorar Cañadas."<br>
+        Conexión a venta: prueba social sin presumir.</span></li>
+        
+        <li><strong>Día 19 — Residencia de lujo</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: presentar joya high-ticket.<br>
+        Propiedad: EB-UZ8140 — $27.5M.<br>
+        Hook: "Hay propiedades que no necesitan explicar demasiado…"<br>
+        Guion: "Hay propiedades que no necesitan explicar demasiado. Se sienten desde que entras. Espacios amplios, vistas, alberca, terrazas y una vida lista para disfrutarse."<br>
+        CTA: "Para recibir información privada, escríbeme RESIDENCIA."<br>
+        Conexión a venta: filtro de alto poder adquisitivo.</span></li>
+        
+        <li><strong>Día 20 — Objeción: "¿Por qué no Puerta de Hierro?"</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: posicionar Cañadas frente a zonas premium.<br>
+        Hook: "No todos buscan vivir en medio del movimiento…"<br>
+        Guion: "Hay quien prefiere estar cerca de todo. Y hay quien prefiere volver a un lugar donde el ritmo cambia. Cañadas es para quienes valoran amplitud, naturaleza y privacidad."<br>
+        CTA: "Si estás comparando zonas, te ayudo a decidir con claridad."<br>
+        Conexión a venta: asesoría consultiva.</span></li>
+        
+        <li><strong>Día 21 — Recap inversión</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: reforzar portafolio.<br>
+        Hook: "En Cañadas hay tres formas de entrar…"<br>
+        Guion: "Terreno para construir. Casa lista para vivir. Propiedad premium frente al golf. La pregunta no es cuál es mejor… sino cuál encaja con tu etapa."<br>
+        CTA: "Escríbeme ETAPA y te comparto opciones."<br>
+        Conexión a venta: segmentación directa.</span></li>
+      </ul>
+
+      <h4 style="margin-top: 2.5rem;">Semana 4 — Conversión y citas privadas</h4>
+      <ul>
+        <li><strong>Día 22 — Agenda privada</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: mover leads a cita.<br>
+        Hook: "Ver Cañadas en video ayuda… pero no sustituye estar ahí."<br>
+        Guion: "Ver Cañadas en video ayuda. Pero caminar la propiedad, sentir la vista y entender el entorno cambia la decisión. Esta semana abrimos recorridos privados."<br>
+        CTA: "Escríbeme VISITA para agenda."<br>
+        Conexión a venta: conversión directa a cita.</span></li>
+        
+        <li><strong>Día 23 — Pregunta poderosa</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: generar comentarios/DM.<br>
+        Hook: "Si pudieras cambiar una sola cosa de tu forma de vivir…"<br>
+        Guion: "Si pudieras cambiar una sola cosa de tu forma de vivir, ¿sería más espacio, más tranquilidad, mejor vista o mejor entorno para tu familia? Esa respuesta dice mucho sobre la propiedad que necesitas."<br>
+        CTA: "Respóndeme con una palabra y te digo qué opción encaja."<br>
+        Conexión a venta: calificación emocional.</span></li>
+        
+        <li><strong>Día 24 — Noche en Cañadas</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: deseo premium sensorial.<br>
+        Escena: terraza, iluminación cálida, cena, alberca.<br>
+        Hook: "El lujo también se nota cuando termina el día…"<br>
+        Guion: "El lujo también se nota cuando termina el día. En una terraza tranquila. En una cena sin prisa. En una casa que se disfruta más cuando baja el ruido."<br>
+        CTA: "Si buscas una casa para vivir así, hablemos."<br>
+        Conexión a venta: empuja deseo profundo.</span></li>
+        
+        <li><strong>Día 25 — Top 3 razones para vivir en Cañadas</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: video de autoridad guardable.<br>
+        Hook: "Tres razones por las que Cañadas sigue siendo una zona especial…"<br>
+        Guion: "Uno: entorno natural. Dos: seguridad y ambiente familiar. Tres: propiedades con carácter, vistas y terreno. No es una zona para todos los estilos de vida, pero para el perfil correcto tiene muchísimo sentido."<br>
+        CTA: "Si quieres saber si encaja contigo, te ayudo a evaluarlo."<br>
+        Conexión a venta: filtro elegante.</span></li>
+        
+        <li><strong>Día 26 — Portafolio completo</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: generar leads masivos calificados.<br>
+        Hook: "Si estás considerando Cañadas, este es el mapa rápido…"<br>
+        Guion: "Terreno desde $6.9M. Residencia panorámica en $14.9M. Casa frente al golf en $16.6M. Terrenos premium frente al golf desde $21M. Residencia lista para habitar en $27.5M. Cada opción responde a un momento distinto."<br>
+        CTA: "Escríbeme CUMBRE y te comparto solo las que hacen sentido para ti."<br>
+        Conexión a venta: video principal de pauta.</span></li>
+        
+        <li><strong>Día 27 — Behind the scenes luxury</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: mostrar autoridad y producción.<br>
+        Escena: grabación, recorridos, revisión de propiedades.<br>
+        Hook: "Así se prepara una campaña inmobiliaria de alto nivel…"<br>
+        Guion: "No se trata solo de mostrar casas. Se trata de entender la zona, el perfil del comprador, el momento familiar y el valor patrimonial de cada propiedad."<br>
+        CTA: "Si buscas vender o comprar en Cañadas, hablemos con estrategia."<br>
+        Conexión a venta: también capta propietarios vendedores.</span></li>
+        
+        <li><strong>Día 28 — Objeción: "Lo voy a pensar"</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: mover indecisos.<br>
+        Hook: "Pensarlo está bien… pero verlo cambia todo."<br>
+        Guion: "Pensarlo está bien. Pero en propiedades de este nivel, la decisión se aclara cuando estás ahí. Ves la luz, el terreno, la vista, los accesos… y entiendes si encaja contigo."<br>
+        CTA: "Agenda una visita privada esta semana."<br>
+        Conexión a venta: reactivación de leads tibios.</span></li>
+        
+        <li><strong>Día 29 — Últimos recorridos del mes</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: urgencia suave.<br>
+        Hook: "Esta semana cerramos agenda de recorridos en Cañadas…"<br>
+        Guion: "Esta semana cerramos agenda de recorridos en Cañadas. Si estabas considerando conocer opciones, este es buen momento para hacerlo con calma y claridad."<br>
+        CTA: "Escríbeme AGENDA y revisamos disponibilidad."<br>
+        Conexión a venta: empuja citas.</span></li>
+        
+        <li><strong>Día 30 — Cierre de campaña / declaración de autoridad</strong><br>
+        <span style="color: var(--text-muted); font-size: 0.95em;">Objetivo: consolidarte como referente.<br>
+        Hook: "Durante 30 días mostramos Cañadas de una forma distinta…"<br>
+        Guion: "Durante 30 días mostramos Cañadas de una forma distinta. No como inventario. Como estilo de vida, patrimonio, familia y decisiones bien tomadas. Si estás listo para explorar esta zona, puedo acompañarte con criterio."<br>
+        CTA: "Escríbeme CUMBRE y te comparto opciones privadas."<br>
+        Conexión a venta: cierre de ciclo + apertura de pipeline.</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Estructura de venta detrás de cada Reel</h3>
+      <p style="margin-bottom: 1.5rem; font-style: italic;">Cada DM debe caer en este flujo:</p>
+      <ol style="counter-reset: item;">
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.3rem;">Primer filtro</strong>"Buenísimo. Para enviarte opciones correctas: ¿buscas para vivir, inversión o ambas?"</li>
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.3rem;">Segundo filtro</strong>"¿Qué rango estás considerando? 7–10M, 10–20M o arriba de 20M?"</li>
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.3rem;">Tercer filtro</strong>"¿Te interesa más terreno, casa lista o vista/frente al golf?"</li>
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.3rem;">Envío selectivo</strong>Nunca mandes todo.<br>"Con lo que me dices, te comparto 2 opciones: una más patrimonial y otra más familiar."</li>
+        <li><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.3rem;">Cierre a visita</strong>"¿Prefieres verla entre semana con calma o sábado por la mañana?"</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Distribución de pauta Meta Ads</h3>
+      <p style="margin-bottom: 1.5rem; font-style: italic;">Para no quemar presupuesto:</p>
+      <ul>
+        <li><strong style="color: var(--accent-gold);">Campaña 1 — Awareness luxury</strong><br>
+        <span style="color: var(--text-muted);">Pautar días: 1, 5, 8, 24 | Objetivo: reproducciones / interacción | Presupuesto: 30%</span></li>
+        <li><strong style="color: var(--accent-gold);">Campaña 2 — Leads calificados</strong><br>
+        <span style="color: var(--text-muted);">Pautar días: 10, 13, 17, 19, 26 | Objetivo: mensajes WhatsApp | Presupuesto: 50%</span></li>
+        <li><strong style="color: var(--accent-gold);">Campaña 3 — Remarketing</strong><br>
+        <span style="color: var(--text-muted);">A quienes vieron 50%+ de videos | Objetivo: mensajes / visitas | Presupuesto: 20%</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>KPIs que debes revisar semanalmente</h3>
+      <ul>
+        <li>Costo por mensaje: $30–$80 MXN</li>
+        <li>Lead calificado: $150–$350 MXN</li>
+        <li>Citas por semana: mínimo 3–5</li>
+        <li>Ratio ideal: 100 mensajes → 30 calificados → 8 citas → 1 cierre potencial</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--accent-gold); padding-left: 1.5rem; background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(17, 24, 39, 0.6) 100%);">
+      <h3 style="margin-top: 0; color: var(--accent-gold);">Frase rectora del mes</h3>
+      <p class="highlight" style="font-size: 1.3rem; font-family: var(--font-serif); font-style: italic; margin: 1rem 0; color: var(--accent-gold-light);">"No mostramos casas. Mostramos decisiones de vida."</p>
+      <p style="color: var(--text-muted);">Esa frase debe guiar todo.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECCIÓN II -->
+  <section id="sec2">
+    <h2>📍 Sección II: Estrategia de Captación – Zona Norte de Zapopan</h2>
+
+    <div class="card">
+      <h3>🎬 Video 1</h3>
+      <p style="margin-bottom: 1rem;"><strong>Guion:</strong> "Conexión de Capital"<br><strong>Duración:</strong> 30 segundos.</p>
+      <div class="script-block">(0:00-0:08) El Diagnóstico:
+"El mercado residencial en Las Cañadas y Valle Imperial se rige por un factor clave: la calidad de la red de contactos. En este nivel, la propiedad correcta debe encontrarse con el capital adecuado en el momento preciso."
+
+(0:08-0:20) La Realidad:
+"Actualmente, en Century 21 Innova gestionamos una cartera de inversionistas con mandatos de compra activos para estas zonas. El enfoque es simple: conectar activos de alto valor con perfiles de compra previamente calificados."
+
+(0:20-0:30) La Propuesta:
+"La infraestructura global de la marca y nuestra especialización local permiten cierres eficientes bajo estándares de absoluta profesionalidad. Hay una demanda real esperando por propiedades con estas características."
+
+(0:30-0:35) El Cierre:
+"Hablemos de la estrategia de colocación para esta zona. Soy [Tu Nombre], de Century 21 Innova."</div>
+    </div>
+
+    <div class="card">
+      <h3>Frases clave</h3>
+      <ul>
+        <li>"Exposición estratégica"</li>
+        <li>"En el mercado residencial premium de Zapopan Norte, la forma en que se presenta una propiedad define el tipo de comprador que atrae."</li>
+        <li>"En Century 21 Innova utilizamos exposición digital estratégica para posicionar propiedades en Valle Imperial y Las Cañadas frente a compradores con capacidad real."</li>
+        <li>"No se trata de mostrarla a todos… sino de atraer a los perfiles correctos y filtrarlos antes de cualquier visita."</li>
+        <li>"Así evitamos desgaste, negociaciones innecesarias y protegemos el valor de tu propiedad."</li>
+        <li>"Si buscas vender con estrategia, hablemos."</li>
+      </ul>
+      <ul style="margin-top: 1.5rem; padding-left: 1.2rem; border-left: 2px solid var(--accent-gold);">
+        <li>👉 Que el propietario perciba movimiento de compradores reales</li>
+        <li>👉 Sin que sienta pérdida de tiempo ni desgaste</li>
+        <li>👉 Sin presión de venta</li>
+      </ul>
+      <p style="margin-top: 1rem; font-style: italic; color: var(--text-muted);">Eso es exactamente "rotación calificada con narrativa de mercado".</p>
+    </div>
+
+    <div class="card">
+      <h3>🎬 Video 2</h3>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>👉 Que el propietario perciba movimiento de compradores reales</li>
+        <li>👉 Sin que sienta pérdida de tiempo ni desgaste</li>
+        <li>👉 Sin presión de venta</li>
+      </ul>
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">GUION FINAL AJUSTADO (con rotación inteligente)</h4>
+      <div class="script-block">⏱️ 0:00 – 0:05 (Hook)
+"En el mercado residencial premium, una propiedad no se vende por la primera visita…"
+⏱️ 0:05 – 0:10
+"…se vende cuando conecta con el comprador correcto."
+⏱️ 0:10 – 0:17 (Contexto)
+"En zonas como Valle Imperial y Las Cañadas, existen múltiples perfiles con capacidad de compra…"
+⏱️ 0:17 – 0:24 (Propuesta clave 🔥)
+"…por eso generamos exposición constante frente a inversionistas y compradores calificados."
+⏱️ 0:24 – 0:30 (Educación del cliente)
+"No todos comprarán, pero cada visita es un perfil validado que acerca la propiedad al cierre correcto."
+⏱️ 0:30 – 0:35 (Cierre elegante)
+"Así logramos ventas sin presión y con el comprador adecuado. Soy [Nombre], Century 21 Innova."</div>
+
+      <h4>🧠 ¿Por qué este guion es poderoso?</h4>
+      <p style="margin-bottom: 0.8rem;">Porque:</p>
+      <ul>
+        <li>✔ Normaliza la rotación</li>
+        <li>✔ Elimina frustración del propietario</li>
+        <li>✔ Mantiene percepción premium</li>
+        <li>✔ Refuerza que no es pérdida de tiempo</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECCIÓN III -->
+  <section id="sec3">
+    <h2>📍 Sección III: Sector Secundario – Estructura de Venta de Portafolio Completo</h2>
+
+    <div class="card">
+      <h3>1. 🎯 Objetivo General</h3>
+      <p style="margin-bottom: 1rem;">Convertir el inventario actual en portafolios estratégicos por segmento, asegurando:</p>
+      <ul>
+        <li>Cobertura total del inventario</li>
+        <li>Segmentación correcta por tipo de comprador</li>
+        <li>Generación de leads calificados</li>
+        <li>Optimización del tiempo (menos visitas inútiles)</li>
+        <li>Mayor tasa de cierre en propiedades high-ticket</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. 🧩 Estructura Maestra (Modelo Cañadas Replicado)</h3>
+      <p style="margin-bottom: 1rem;">Basado en la estrategia ya validada de Cañadas:</p>
+      <ul>
+        <li>✔ Selección de propiedades por narrativa</li>
+        <li>✔ Video de portafolio</li>
+        <li>✔ Calendario de contenido 30 días</li>
+        <li>✔ Sistema de filtros por DM</li>
+        <li>✔ Distribución de pauta</li>
+        <li>✔ KPIs claros</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. 🏡 Portafolio 1 — Luxury / High Ticket</h3>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🎯 Enfoque:</strong> Compradores patrimoniales, empresarios, directivos</p>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🧾 Inventario cubierto:</strong></p>
+      <ul>
+        <li>EB-VM6607 → Casa Zona Expo $18.9M</li>
+        <li>EB-VK7582 → Departamento Vía del Bosque $13.7M</li>
+        <li>EB-VC4059 → Casa Panorámica Cañadas $14.9M</li>
+        <li>EB-UP5131 → Casa frente al golf $16.6M</li>
+        <li>EB-UZ8140 → Residencia lujo $27.5M</li>
+        <li>EB-VB7148 → Casa San Isidro $7.4M</li>
+        <li>EB-UT3518 → Casa Jardín Real $7.4M</li>
+        <li>EB-US7640 → Depto Sao Paulo $6.5M</li>
+      </ul>
+      <p class="cta-note">👉 🔥 Cobertura: 100% inventario premium</p>
+
+      <h4 style="margin-top: 1.5rem;">🎬 Video Portafolio (45s)</h4>
+      <div class="script-block">0–5s
+"Hay propiedades que no se compran por precio…"
+5–12s
+"…se compran por el momento de vida en el que estás."
+12–20s
+"Desde departamentos premium hasta residencias frente al golf…"
+👉 (EB-VK7582 + EB-US7640 + EB-UP5131)
+20–30s
+"…este portafolio está diseñado para quienes buscan más que una casa."
+👉 (EB-VM6607 + EB-UZ8140)
+30–38s
+"Opciones desde $6.5M hasta $27.5M…"
+38–45s
+"Escríbeme 'LUXURY' y te comparto lo que sí hace sentido para ti."</div>
+    </div>
+
+    <div class="card">
+      <h3>4. 🏘️ Portafolio 2 — Familiar / Zapopan Norte</h3>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🎯 Enfoque:</strong> Familias, compradores activos, crédito hipotecario</p>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🧾 Inventario cubierto:</strong></p>
+      <ul>
+        <li>EB-VH5666 → Casa Valle Imperial 4 rec $4.45M</li>
+        <li>EB-VH5529 → Casa Valle Imperial 3 rec $4.45M</li>
+        <li>EB-UQ6651 → Casa Capital Norte $6.37M</li>
+        <li>EB-VL9039 → Casa Centinela $6.96M</li>
+        <li>EB-UP9006 → Casa Santa Anita $3.99M</li>
+        <li>EB-UY1134 → Casa Tesistán $2.25M</li>
+      </ul>
+      <p class="cta-note">👉 🔥 Cobertura: 100% segmento familiar</p>
+
+      <h4 style="margin-top: 1.5rem;">🎬 Video Portafolio</h4>
+      <div class="script-block">0–5s
+"Cuando tienes familia, no compras solo una casa…"
+5–12s
+"Compras espacio, seguridad y una mejor rutina."
+12–22s
+"Opciones en Valle Imperial, Capital Norte y Zapopan…"
+👉 (EB-VH5666 + EB-UQ6651 + EB-VL9039)
+22–32s
+"Desde $2.25M hasta $6.9M…"
+👉 (EB-UY1134 + EB-UP9006)
+32–40s
+"Para primera casa o siguiente paso familiar."
+40–45s
+"Escríbeme 'FAMILIA' y te ayudo a elegir bien."</div>
+    </div>
+
+    <div class="card">
+      <h3>5. 🌎 Portafolio 3 — Terrenos / Inversión</h3>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🎯 Enfoque:</strong> Inversionistas, desarrolladores, patrimonial</p>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🧾 Inventario cubierto:</strong></p>
+      <ul>
+        <li>EB-VL1777 → Terreno Cañadas $6.9M</li>
+        <li>EB-UP5166 → Terrenos golf $21M</li>
+        <li>EB-UP7879 → Terreno 1 hectárea San Esteban</li>
+        <li>EB-UP5407 → Terreno 2,167 m² San Esteban</li>
+        <li>EB-UP5261 → Terreno Tlajomulco $13M</li>
+        <li>EB-UP5215 → Lotes Chapala</li>
+        <li>EB-UP5199 → Lotes Ederra</li>
+        <li>EB-UP5178 → Proyecto bodega</li>
+      </ul>
+      <p class="cta-note">👉 🔥 Cobertura: 100% inventario tierra</p>
+
+      <h4 style="margin-top: 1.5rem;">🎬 Video Portafolio</h4>
+      <div class="script-block">0–5s
+"Las mejores decisiones inmobiliarias empiezan con tierra…"
+5–12s
+"No es lo que es hoy… es lo que puede ser."
+12–22s
+"Desde terrenos en Cañadas hasta oportunidades en Chapala y San Esteban…"
+👉 (EB-VL1777 + EB-UP7879 + EB-UP5215)
+22–32s
+"Opciones desde entrada accesible hasta ubicaciones premium frente al golf."
+👉 (EB-UP5166)
+32–40s
+"Cada terreno responde a una estrategia distinta."
+40–45s
+"Escríbeme 'TERRENO' y te comparto opciones filtradas."</div>
+    </div>
+
+    <div class="card">
+      <h3>6. 🏢 Portafolio 4 — Departamentos</h3>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🎯 Enfoque:</strong> Inversionistas, ejecutivos, renta, practicidad</p>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🧾 Inventario cubierto:</strong></p>
+      <ul>
+        <li>EB-VK7582 → Vía del Bosque</li>
+        <li>EB-US7640 → Sao Paulo</li>
+        <li>EB-VE7259 → Huentitán</li>
+        <li>EB-VB5682 → Jardines Universidad renta</li>
+      </ul>
+      <p class="cta-note">👉 🔥 Cobertura completa deptos</p>
+
+      <h4 style="margin-top: 1.5rem;">🎬 Video Portafolio</h4>
+      <div class="script-block">0–5s
+"No todos buscan una casa grande…"
+5–10s
+"Algunos buscan ubicación y eficiencia."
+10–20s
+"Departamentos en zonas clave con distintos niveles de inversión…"
+20–30s
+"Para vivir, rentar o diversificar."
+30–40s
+"Desde opciones accesibles hasta premium."
+40–45s
+"Escríbeme 'DEPTO'."</div>
+    </div>
+
+    <div class="card">
+      <h3>7. 🏭 Portafolio 5 — Comercial / Industrial</h3>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🎯 Enfoque:</strong> Empresarios, inversionistas, operación</p>
+      <p style="margin-bottom: 1rem;"><strong style="color: var(--accent-gold);">🧾 Inventario cubierto:</strong></p>
+      <ul>
+        <li>EB-VT1689 → Casa con bodega Tlaquepaque</li>
+        <li>EB-UW7210 → Bodega renta</li>
+        <li>EB-UW7166 → Bodega renta</li>
+        <li>EB-UW4789 → Nave industrial</li>
+        <li>EB-UP5178 → Proyecto bodega</li>
+      </ul>
+      <p class="cta-note">👉 🔥 Cobertura completa comercial</p>
+
+      <h4 style="margin-top: 1.5rem;">🎬 Video Portafolio</h4>
+      <div class="script-block">0–5s
+"Cuando tu negocio crece…"
+5–10s
+"…el espacio se vuelve estratégico."
+10–20s
+"Bodegas, naves y propiedades comerciales listas para operar o invertir."
+20–30s
+"Opciones en zonas industriales clave."
+30–40s
+"Para expansión, logística o inversión."
+40–45s
+"Escríbeme 'NEGOCIO'."</div>
+    </div>
+
+    <div class="card">
+      <h3>8. 📊 Control de Cobertura Total</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Segmento</th>
+              <th>Inventario cubierto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Luxury</td><td>✅ 100%</td></tr>
+            <tr><td>Familiar</td><td>✅ 100%</td></tr>
+            <tr><td>Terrenos</td><td>✅ 100%</td></tr>
+            <tr><td>Departamentos</td><td>✅ 100%</td></tr>
+            <tr><td>Comercial</td><td>✅ 100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cta-note">👉  Resultado: TODO el inventario tiene narrativa, estrategia y canal de venta</p>
+    </div>
+
+    <div class="card">
+      <h3>9. 🚀 Conclusión Ejecutiva</h3>
+      <p style="margin-bottom: 1rem;">Este sistema:</p>
+      <ul>
+        <li>✔ Convierte inventario en portafolios vendibles</li>
+        <li>✔ Evita saturar al cliente con opciones</li>
+        <li>✔ Filtra leads desde el primer contacto</li>
+        <li>✔ Genera percepción premium</li>
+        <li>✔ Reduce visitas innecesarias</li>
+        <li>✔ Aumenta probabilidad de cierre</li>
+      </ul>
+      <h4 style="margin-top: 1.5rem;">🧠 Frase Rectora</h4>
+      <p class="highlight" style="font-family: var(--font-serif); font-size: 1.2rem; font-style: italic;">"No mostramos propiedades. Mostramos opciones alineadas al perfil correcto."</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECCIÓN IV -->
+  <section id="sec4">
+    <h2>📍 Sección IV: Estrategias de Captación de Propiedades en Otros Sectores</h2>
+
+    <ul style="margin-bottom: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; list-style: none; padding: 0;">
+      <li style="padding: 0.8rem 1.2rem; background: rgba(212, 175, 55, 0.1); border-radius: 8px; border-left: 3px solid var(--accent-gold);">✔ Atraer al propietario correcto</li>
+      <li style="padding: 0.8rem 1.2rem; background: rgba(212, 175, 55, 0.1); border-radius: 8px; border-left: 3px solid var(--accent-gold);">✔ Filtrar desde el anuncio</li>
+      <li style="padding: 0.8rem 1.2rem; background: rgba(212, 175, 55, 0.1); border-radius: 8px; border-left: 3px solid var(--accent-gold);">✔ Generar mensajes de calidad</li>
+      <li style="padding: 0.8rem 1.2rem; background: rgba(212, 175, 55, 0.1); border-radius: 8px; border-left: 3px solid var(--accent-gold);">✔ Mantener percepción premium</li>
+    </ul>
+
+    <div class="card">
+      <h3>🏆 1. Luxury / High Ticket</h3>
+      <p style="margin-bottom: 1.5rem; font-style: italic; color: var(--text-muted);">(Zonas: Puerta de Hierro, Providencia, Cañadas, Andares)</p>
+
+      <h4 style="color: var(--accent-gold);">🎯 Copy 1 (Directo – Premium)</h4>
+      <div class="copy-block">"Las propiedades de alto valor no se venden por exposición masiva…
+se venden cuando llegan al comprador correcto.
+
+En zonas como Providencia, Cañadas y Puerta de Hierro, hoy existe una demanda activa de compradores con capacidad real.
+
+El error más común es mostrar la propiedad a todos.
+
+Nosotros hacemos lo contrario:
+filtramos, posicionamos y conectamos con perfiles calificados antes de cualquier visita.
+
+Si tienes una propiedad en esta zona y quieres vender con estrategia, escríbeme 'LUXURY'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 2 (Autoridad + Exclusión)</h4>
+      <div class="copy-block">"No todas las propiedades deberían publicarse de forma abierta.
+
+En el mercado high-ticket, la forma en que se expone una propiedad define el tipo de comprador que atrae.
+
+Trabajamos con un proceso de exposición selectiva para evitar visitas innecesarias y proteger el valor del inmueble.
+
+No se trata de vender rápido…
+se trata de vender bien.
+
+Si tu propiedad está en este rango, escríbeme 'EXCLUSIVO'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 3 (Psicológico – Elegante)</h4>
+      <div class="copy-block">"Hay propiedades que no necesitan más visitas…
+necesitan mejores visitas.
+
+En el segmento premium, cada recorrido debe ser con intención real.
+
+Por eso filtramos perfiles antes de mostrar cualquier propiedad.
+
+Así logramos rotación calificada sin desgaste.
+
+Si estás considerando vender, escríbeme 'VALOR'."</div>
+    </div>
+
+    <div class="card">
+      <h3>🏘️ 2. Familiar / Zapopan Norte</h3>
+
+      <h4 style="color: var(--accent-gold);">🎯 Copy 1 (Movimiento Real)</h4>
+      <div class="copy-block">"Hoy hay familias activamente buscando casa en Valle Imperial, Capital Norte y Zapopan Norte.
+
+Pero no todas están listas para comprar.
+
+Por eso no mostramos propiedades sin filtro.
+
+Generamos exposición constante, pero solo con perfiles que ya están en proceso de compra.
+
+Menos visitas innecesarias.
+Más avance real hacia el cierre.
+
+Si tienes casa en la zona, escríbeme 'FAMILIA'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 2 (Elimina Frustración)</h4>
+      <div class="copy-block">"Si ya intentaste vender tu casa, sabes lo que pasa:
+
+Muchas visitas…
+pocas decisiones.
+
+El problema no es tu propiedad.
+Es el tipo de comprador que llega.
+
+Nosotros filtramos antes de cada visita para evitar desgaste y acercarte al comprador correcto.
+
+Si quieres vender sin perder tiempo, escríbeme 'CASA'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 3 (Decisión Inteligente)</h4>
+      <div class="copy-block">"Una casa no se vende por tener muchas visitas…
+se vende cuando conecta con la familia correcta.
+
+Hoy hay compradores con crédito aprobado buscando en Zapopan Norte.
+
+La clave es saber cómo atraerlos.
+
+Si estás considerando vender, escríbeme 'HOGAR'."</div>
+    </div>
+
+    <div class="card">
+      <h3>🌎 3. Terrenos / Inversión</h3>
+
+      <h4 style="color: var(--accent-gold);">🎯 Copy 1 (Inversión)</h4>
+      <div class="copy-block">"Un terreno no se vende mostrándolo a todos…
+
+se vende cuando lo ve el inversionista correcto.
+
+En zonas como Cañadas, Chapala y San Esteban, trabajamos con perfiles que buscan construir o invertir.
+
+El valor no está en el terreno…
+está en quién lo entiende.
+
+Si tienes un terreno, escríbeme 'TERRENO'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 2 (Posicionamiento)</h4>
+      <div class="copy-block">"No todos los compradores saben ver el potencial de un terreno.
+
+Y ese es el problema.
+
+Nosotros no buscamos volumen de visitas,
+buscamos perfiles que entienden el valor del activo.
+
+Así es como se colocan terrenos bien.
+
+Si quieres vender con estrategia, escríbeme 'INVERSIÓN'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 3 (Patrimonio)</h4>
+      <div class="copy-block">"Hay activos que no se compran por lo que son hoy…
+sino por lo que pueden ser.
+
+Los terrenos entran en esa categoría.
+
+Por eso su venta requiere una estrategia distinta.
+
+Si tienes uno y quieres colocarlo correctamente, escríbeme 'PATRIMONIO'."</div>
+    </div>
+
+    <div class="card">
+      <h3>🏢 4. Departamentos</h3>
+
+      <h4 style="color: var(--accent-gold);">🎯 Copy 1 (Liquidez)</h4>
+      <div class="copy-block">"Los departamentos no se venden más rápido por tener más vistas…
+
+se venden cuando llegan las personas correctas.
+
+Hoy hay compradores e inversionistas activos en zonas como Providencia, Universidad y Centro.
+
+La clave es atraer intención, no tráfico.
+
+Si tienes departamento, escríbeme 'DEPTO'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 2 (Renta / Inversión)</h4>
+      <div class="copy-block">"Muchos departamentos se quedan meses en el mercado por una razón:
+
+Llegan perfiles equivocados.
+
+Nosotros filtramos desde el inicio para conectar con compradores o inversionistas reales.
+
+Menos ruido.
+Más resultados.
+
+Si quieres vender o rentar, escríbeme 'RENTA'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 3 (Eficiencia)</h4>
+      <div class="copy-block">"En departamentos, el tiempo en mercado lo es todo.
+
+No se trata de publicar…
+se trata de posicionar correctamente.
+
+Trabajamos con estrategias que priorizan liquidez sin sacrificar valor.
+
+Si tienes uno, escríbeme 'INVERTIR'."</div>
+    </div>
+
+    <div class="card">
+      <h3>🏭 5. Comercial / Industrial</h3>
+
+      <h4 style="color: var(--accent-gold);">🎯 Copy 1 (Negocio)</h4>
+      <div class="copy-block">"Los espacios comerciales no se ocupan por exposición…
+
+se ocupan cuando llega el operador correcto.
+
+Trabajamos con empresas e inversionistas que buscan bodegas y espacios industriales en Guadalajara.
+
+No mostramos a cualquiera.
+Filtramos antes.
+
+Si tienes propiedad comercial, escríbeme 'NEGOCIO'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 2 (Operación)</h4>
+      <div class="copy-block">"Una bodega vacía no necesita más visitas…
+necesita el perfil correcto.
+
+Nos enfocamos en conectar con empresas que realmente pueden operar el espacio.
+
+Así evitamos desgaste y aceleramos decisiones.
+
+Si tienes una propiedad industrial, escríbeme 'BODEGA'."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">🎯 Copy 3 (Eficiencia Empresarial)</h4>
+      <div class="copy-block">"En el sector comercial, el tiempo es dinero.
+
+Cada visita sin perfil es pérdida.
+
+Por eso trabajamos con filtros previos y exposición dirigida.
+
+Si quieres ocupar o vender tu propiedad, escríbeme 'EMPRESA'."</div>
+    </div>
+
+    <div class="card">
+      <h3>🔥 Reglas de Oro para que estos Copies Funcionen</h3>
+      <ul>
+        <li>✔ Siempre usa palabra clave (LUXURY, CASA, TERRENO, etc.)</li>
+        <li>✔ No pongas precio</li>
+        <li>✔ No pongas demasiados detalles</li>
+        <li>✔ No "suenes vendedor"</li>
+        <li>✔ Suena a asesor con control</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🚀 Extra (Muy Importante)</h3>
+      <p style="margin-bottom: 1rem;">👉 Combina estos copies con:</p>
+      <ul>
+        <li>Video (el que ya hicimos)</li>
+        <li>CTA a WhatsApp</li>
+        <li>Respuesta automática:
+<div style="margin-top: 0.5rem; padding: 1rem; background: rgba(212, 175, 55, 0.05); border-radius: 8px; font-family: monospace; font-size: 0.95rem;">"Gracias por escribir.
+Para enviarte la mejor estrategia:
+¿qué tipo de propiedad tienes y en qué zona?"</div></li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--accent-gold); padding-left: 1.5rem; background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(17, 24, 39, 0.6) 100%);">
+      <h3 style="margin-top: 0; color: var(--accent-gold);">🧠 Frase Final (Esto es tu Venta Real)</h3>
+      <p class="highlight" style="font-size: 1.3rem; font-family: var(--font-serif); font-style: italic; margin: 1rem 0; color: var(--accent-gold-light);">"No estás pidiendo propiedades… estás filtrando quién merece trabajar contigo."</p>
+      <p>Si quieres el siguiente nivel:<br>
+      👉 Te armo el <strong style="color: var(--accent-gold);">script exacto para cerrar la exclusiva en la llamada o cita</strong><br>
+      (eso es lo que convierte estos mensajes en dinero real)</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECCIÓN V -->
+  <section id="sec5">
+    <h2>📍 Sección V: Estrategias de Captación por Portafolio y Zona</h2>
+
+    <div class="card">
+      <h3>🏆 1. Portafolio Luxury / High Ticket</h3>
+      <p style="margin-bottom: 1.5rem; font-style: italic; color: var(--text-muted);">(Zonas: Providencia, Puerta de Hierro, Cañadas, Expo, Bosque)</p>
+      
+      <h4 style="color: var(--accent-gold);">🎯 Psicología del propietario:</h4>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>No quiere urgencia</li>
+        <li>No quiere "quemar" su propiedad</li>
+        <li>Quiere compradores serios</li>
+        <li>Quiere control y discreción</li>
+      </ul>
+
+      <h4 style="color: var(--accent-gold);">🎬 Video Captación (30s)</h4>
+      <p style="margin-bottom: 0.8rem;">🎥 "Activos de Alto Valor"</p>
+      <div class="script-block">⏱️ 0:00 – 0:06
+"Las propiedades de alto valor no se venden por exposición masiva…"
+⏱️ 0:06 – 0:12
+"…se venden cuando se presentan al perfil correcto."
+⏱️ 0:12 – 0:20
+"En Century 21 Inova trabajamos con compradores activos que buscan propiedades en zonas como Providencia, Cañadas y Zona Expo."
+⏱️ 0:20 – 0:28
+"Por eso generamos exposición selectiva, filtrando visitas y conectando solo con perfiles calificados."
+⏱️ 0:28 – 0:35
+"Si tienes una propiedad de este nivel, hablemos de su estrategia de colocación."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">💬 Frases Clave</h4>
+      <ul>
+        <li>"No es exposición masiva, es exposición correcta."</li>
+        <li>"Protegemos el valor, no lo desgastamos."</li>
+        <li>"No todos califican para ver tu propiedad."</li>
+        <li>"Así se venden propiedades premium."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏘️ 2. Portafolio Familiar / Zapopan Norte</h3>
+      
+      <h4 style="color: var(--accent-gold);">🎯 Psicología del propietario:</h4>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>Quiere vender "bien" (no malbaratar)</li>
+        <li>Tiene miedo a perder tiempo</li>
+        <li>Quiere ver movimiento real</li>
+        <li>Está más abierto que el luxury</li>
+      </ul>
+
+      <h4 style="color: var(--accent-gold);">🎬 Video Captación</h4>
+      <p style="margin-bottom: 0.8rem;">🎥 "Movimiento Real de Compradores"</p>
+      <div class="script-block">⏱️ 0:00 – 0:05
+"En zonas como Valle Imperial, las casas no se venden por casualidad…"
+⏱️ 0:05 – 0:10
+"…se venden cuando conectan con familias listas para comprar."
+⏱️ 0:10 – 0:18
+"Actualmente hay compradores activos buscando casas en Zapopan Norte con crédito aprobado y decisión tomada."
+⏱️ 0:18 – 0:26
+"Por eso generamos exposición constante y filtramos antes de cada visita."
+⏱️ 0:26 – 0:35
+"No todos comprarán, pero cada visita es un paso hacia el comprador correcto."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">💬 Frases Clave</h4>
+      <ul>
+        <li>"Movimiento constante de compradores reales."</li>
+        <li>"Filtramos antes de cada visita."</li>
+        <li>"Menos visitas, más intención."</li>
+        <li>"No pierdes tiempo, avanzas hacia el cierre."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🌎 3. Portafolio Terrenos / Inversión</h3>
+      
+      <h4 style="color: var(--accent-gold);">🎯 Psicología del propietario:</h4>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>No tiene urgencia</li>
+        <li>Cree que "alguien llegará solo"</li>
+        <li>No dimensiona el valor estratégico</li>
+        <li>Necesita visión</li>
+      </ul>
+
+      <h4 style="color: var(--accent-gold);">🎬 Video Captación</h4>
+      <p style="margin-bottom: 0.8rem;">🎥 "Activos que se colocan con visión"</p>
+      <div class="script-block">⏱️ 0:00 – 0:06
+"Un terreno no se vende como una casa…"
+⏱️ 0:06 – 0:12
+"…se coloca cuando el inversionista correcto entiende su potencial."
+⏱️ 0:12 – 0:20
+"En zonas como Cañadas, Chapala o San Esteban, trabajamos con perfiles que buscan tierra para construir o invertir."
+⏱️ 0:20 – 0:28
+"No se trata de mostrarlo a todos… sino de posicionarlo frente a quien sabe lo que está viendo."
+⏱️ 0:28 – 0:35
+"Si tienes un terreno, hablemos de cómo colocarlo estratégicamente."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">💬 Frases Clave</h4>
+      <ul>
+        <li>"No vendes metros, vendes potencial."</li>
+        <li>"El valor está en quién lo ve."</li>
+        <li>"No todos entienden un terreno."</li>
+        <li>"Conectamos con inversionistas, no curiosos."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏢 4. Portafolio Departamentos</h3>
+      
+      <h4 style="color: var(--accent-gold);">🎯 Psicología del propietario:</h4>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>Quiere liquidez</li>
+        <li>Le preocupa el tiempo en mercado</li>
+        <li>Acepta más visitas</li>
+        <li>Busca eficiencia</li>
+      </ul>
+
+      <h4 style="color: var(--accent-gold);">🎬 Video Captación</h4>
+      <p style="margin-bottom: 0.8rem;">🎥 "Liquidez Inteligente"</p>
+      <div class="script-block">⏱️ 0:00 – 0:05
+"Los departamentos no se venden más rápido por suerte…"
+⏱️ 0:05 – 0:10
+"…se venden por correcta exposición."
+⏱️ 0:10 – 0:18
+"Hoy hay compradores e inversionistas buscando departamentos en zonas como Providencia, Universidad y Huentitán."
+⏱️ 0:18 – 0:26
+"Lo importante no es cuántos ven el anuncio… sino quiénes llegan."
+⏱️ 0:26 – 0:35
+"Por eso filtramos y conectamos con perfiles listos para comprar o invertir."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">💬 Frases Clave</h4>
+      <ul>
+        <li>"Liquidez no es rapidez, es estrategia."</li>
+        <li>"No es tráfico, es intención."</li>
+        <li>"Menos ruido, más resultados."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🏭 5. Portafolio Comercial / Industrial</h3>
+      
+      <h4 style="color: var(--accent-gold);">🎯 Psicología del propietario:</h4>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>Piensan en números</li>
+        <li>Quiere ocupación / flujo</li>
+        <li>Busca perfil específico</li>
+        <li>No quiere perder tiempo</li>
+      </ul>
+
+      <h4 style="color: var(--accent-gold);">🎬 Video Captación</h4>
+      <p style="margin-bottom: 0.8rem;">🎥 "Espacios que se activan con estrategia"</p>
+      <div class="script-block">⏱️ 0:00 – 0:05
+"Los espacios comerciales no se ocupan por exposición…"
+⏱️ 0:05 – 0:10
+"…se activan cuando llegan los operadores correctos."
+⏱️ 0:10 – 0:18
+"Trabajamos con empresas e inversionistas que buscan bodegas, naves y espacios industriales en zonas estratégicas."
+⏱️ 0:18 – 0:26
+"Por eso filtramos perfiles antes de cualquier visita."
+⏱️ 0:26 – 0:35
+"Así evitamos desgaste y conectamos directamente con quien puede operar el espacio."</div>
+
+      <h4 style="color: var(--accent-gold); margin-top: 1.5rem;">💬 Frases Clave</h4>
+      <ul>
+        <li>"No buscas visitas, buscas operación."</li>
+        <li>"No todos califican para tu espacio."</li>
+        <li>"Menos recorridos, más cierres."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🔥 Diferencia Clave entre Todos</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Portafolio</th>
+              <th>Mensaje central</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Luxury</td><td>Exclusividad y filtro</td></tr>
+            <tr><td>Familiar</td><td>Movimiento y seguridad</td></tr>
+            <tr><td>Terrenos</td><td>Visión e inversión</td></tr>
+            <tr><td>Departamentos</td><td>Liquidez y eficiencia</td></tr>
+            <tr><td>Comercial</td><td>Operación y perfil</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Conclusión Estratégica</h3>
+      <p style="margin-bottom: 1rem;">Lo que estás construyendo aquí es MUY potente:</p>
+      <ul style="margin-bottom: 1.5rem;">
+        <li>👉 No es marketing inmobiliario</li>
+        <li>👉 Es ingeniería de percepción para captar exclusivas</li>
+      </ul>
+      <p style="margin-bottom: 1rem;">Porque el propietario siente:</p>
+      <ul>
+        <li>✔ "Hay compradores reales"</li>
+        <li>✔ "No voy a perder tiempo"</li>
+        <li>✔ "No van a quemar mi propiedad"</li>
+        <li>✔ "Hay control y estrategia"</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🚀 Siguiente Nivel (Importante)</h3>
+      <p style="margin-bottom: 1rem;">Si quieres llevar esto a otro nivel (y aquí es donde revientas captación):<br>
+      Te puedo armar:</p>
+      <ul>
+        <li>👉 Campañas específicas de Meta Ads para captar propietarios (no compradores)</li>
+        <li>👉 Segmentación exacta por zona y nivel socioeconómico</li>
+        <li>👉 Copies para anuncios de captación</li>
+        <li>👉 Flujo completo de conversión a cita</li>
+      </ul>
+      <p style="margin-top: 1rem; font-style: italic; color: var(--text-muted);">Eso ya no es estrategia…<br>eso es pipeline constante de propiedades.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECCIÓN VI -->
+  <section id="sec6">
+    <h2>📍 Sección VI: Análisis Integral, Justificación Científica-Psicológica, Justificación Financiera y Conclusiones Ejecutivas</h2>
+
+    <div class="card">
+      <h3>6.1 Análisis Integral del Documento</h3>
+      <p style="margin-bottom: 1rem;">Este documento constituye un <strong style="color: var(--accent-gold);">sistema go-to-market completo y modular</strong> para la comercialización y captación de bienes raíces de alto valor. Su arquitectura se aleja del modelo tradicional de "publicar inventario" y se posiciona como un <strong style="color: var(--accent-gold);">motor de decisiones alineadas</strong>, basado en:</p>
+      <ul>
+        <li><strong style="color: var(--accent-gold-light);">Segmentación por portafolio:</strong> Agrupación lógica de activos por perfil de comprador (Luxury, Familiar, Terrenos, Deptos, Comercial), evitando la saturación cognitiva y maximizando la relevancia del mensaje.</li>
+        <li><strong style="color: var(--accent-gold-light);">Narrativa por fases:</strong> El calendario de 30 días sigue una curva psicológica probada (Deseo → Confianza → Intención → Conversión), optimizando la retención de audiencia y la madurez del lead.</li>
+        <li><strong style="color: var(--accent-gold-light);">Protocolo de calificación progresiva:</strong> El flujo de 5 pasos en DM actúa como embudo de cualificación automatizado, reduciendo la fricción comercial y elevando la tasa de cita efectiva.</li>
+        <li><strong style="color: var(--accent-gold-light);">Doble vía de mercado:</strong> Integra perfectamente la generación de demanda (compradores) con la captación de oferta (propietarios), creando un ecosistema de liquidez controlada y percepción de exclusividad.</li>
+        <li><strong style="color: var(--accent-gold-light);">Distribución de pauta inteligente:</strong> La regla 30/50/20 (Awareness/Leads/Remarketing) alinea el gasto publicitario con el ciclo de decisión real del segmento high-ticket, priorizando eficiencia sobre volumen.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6.2 Justificación Científica y Psicológica</h3>
+      <p style="margin-bottom: 1.5rem;">La estrategia descansa sobre pilares validados por la neurociencia del consumidor, la economía conductual y la psicología de la influencia:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">Principio Científico</th>
+              <th style="width: 40%;">Aplicación en la Estrategia</th>
+              <th>Efecto Comportamental</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Procesamiento Dual</strong><br><span style="font-size: 0.85em; color: var(--text-muted);">(Kahneman – Sistema 1 vs 2)</span></td>
+              <td>Hooks emocionales en &lt;3s (S1) + datos de precio/filtros en el cuerpo (S2)</td>
+              <td>Captura atención rápida y legitima la decisión con racionalidad posterior.</td>
+            </tr>
+            <tr>
+              <td><strong>Principio de Escasez y Exclusividad</strong><br><span style="font-size: 0.85em; color: var(--text-muted);">(Cialdini)</span></td>
+              <td>"No es para todos", "exposición selectiva", "no quemar propiedad", filtros por palabra clave</td>
+              <td>Aumenta el valor percibido y activa el deseo por lo inaccesible.</td>
+            </tr>
+            <tr>
+              <td><strong>Alineación Identitaria y Autoconcepto</strong></td>
+              <td>Mensajes enfocados en "patrimonio", "decisión inteligente", "estatus", "familia"</td>
+              <td>El cerebro procesa la propiedad como extensión del yo, reduciendo la resistencia a la compra.</td>
+            </tr>
+            <tr>
+              <td><strong>Aversión a la Pérdida y Control</strong><br><span style="font-size: 0.85em; color: var(--text-muted);">(Tversky &amp; Kahneman)</span></td>
+              <td>Para propietarios: "filtramos visitas", "protegemos el valor", "rotación calificada"</td>
+              <td>Mitiga la ansiedad transaccional y posiciona al agente como gestor de riesgo, no solo vendedor.</td>
+            </tr>
+            <tr>
+              <td><strong>Efecto de Anclaje y Framing</strong></td>
+              <td>Presentación de precios como rango ($6.9M–$27.5M) y reencuadre "no es compra, es posicionamiento"</td>
+              <td>Modifica la referencia mental del costo hacia inversión/patrimonio, facilitando el ticket alto.</td>
+            </tr>
+            <tr>
+              <td><strong>Compromiso y Coherencia</strong><br><span style="font-size: 0.85em; color: var(--text-muted);">(Cialdini)</span></td>
+              <td>Flujo DM con 3 preguntas progresivas + CTA con palabra clave específica</td>
+              <td>Una vez que el lead responde, su cerebro busca coherencia interna, aumentando la probabilidad de cita y cierre.</td>
+            </tr>
+            <tr>
+              <td><strong>Carga Cognitiva Optimizada</strong></td>
+              <td>Portafolios cerrados, mensajes cortos, un solo CTA por pieza</td>
+              <td>Reduce la parálisis por análisis y acelera el paso a la acción.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>6.3 Justificación Financiera y de ROI</h3>
+      <p style="margin-bottom: 1rem;">La viabilidad económica del modelo se sostiene en métricas reales del sector premium y en la matemática del embudo cualificado:</p>
+      <ul>
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Estructura de Costo por Adquisición (CAC) vs Valor de Cierre (LTV):</strong>
+        Con un CPL estimado de $5–12 USD y un ticket promedio de $15M+, la comisión típica del sector (3–5%) genera un ingreso por cierre de ~$450,000–$750,000 MXN. Una inversión publicitaria de $800 USD (~$16,000 MXN) en escenario óptimo produce un <strong style="color: var(--accent-gold-light);">ROAS superior a 25x</strong>, incluso considerando costos operativos y tiempos de cierre.</li>
+        
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Matemática del Embudo de Conversión:</strong>
+        <code style="display: block; padding: 0.8rem; background: rgba(212, 175, 55, 0.1); border-radius: 6px; margin: 0.5rem 0; font-family: monospace;">100 mensajes → 30 calificados → 8 citas → 1 cierre potencial</code>
+        Este ratio (10:3:1) es estándar en high-ticket inmobiliario cuando se aplica calificación previa. Al eliminar el 70% de curiosos en la fase de mensaje, se reduce el costo oculto por hora de agente, transporte, desgaste emocional y tiempo de mercado (que históricamente correlaciona negativamente con el precio final de venta).</li>
+        
+        <li style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Escenarios de Sensibilidad Financiera:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li><em style="color: var(--accent-gold-light);">Mínimo ($500 USD):</em> Break-even alcanzable con 1 cierre en 60–90 días. Mantiene flujo positivo sin depender de volumen.</li>
+            <li><em style="color: var(--accent-gold-light);">Óptimo ($800–$1,000 USD):</em> ROI alto con 1–2 cierres/mes. Escalable mediante remarketing y base de datos propia.</li>
+            <li><em style="color: var(--accent-gold-light);">Agresivo ($1,500+ USD):</em> Multiplicador de pipeline. Justificado solo cuando el CRM y el equipo comercial están listos para absorber volumen sin perder calidad de atención.</li>
+          </ul>
+        </li>
+        
+        <li><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Eficiencia de Capital de Trabajo:</strong><br>
+        La estrategia no requiere descuento de precios, ni bonificaciones, ni publicidad masiva de bajo valor. El capital se invierte en <strong style="color: var(--accent-gold-light);">percepción, posicionamiento y filtración</strong>, lo que preserva el margen neto del activo y la reputación de la marca Century 21 Inova.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>6.4 Conclusiones Estratégicas y Hoja de Ruta</h3>
+      <ol style="counter-reset: item;">
+        <li style="margin-bottom: 1.5rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Este no es un plan de marketing tradicional.</strong> Es un sistema de ingeniería de percepción y calificación comercial diseñado para mercados de alto ticket, donde la confianza, la discreción y la alineación de perfil son más determinantes que el precio o la exposición masiva.</li>
+        
+        <li style="margin-bottom: 1.5rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">La fortaleza central radica en la consistencia narrativa y operativa.</strong> Desde el hook de 3 segundos hasta el cierre de la exclusiva, cada pieza cumple una función específica dentro de un embudo predecible y medible.</li>
+        
+        <li style="margin-bottom: 1.5rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">El modelo es replicable y escalable por segmento.</strong> Cada portafolio (Luxury, Familiar, Terrenos, Deptos, Comercial) tiene su propia unidad económica, psicología de propietario y mensaje de captación, permitiendo activar campañas en paralelo sin canibalización de audiencias.</li>
+        
+        <li style="margin-bottom: 1.5rem;"><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Hoja de Ruta de Implementación Inmediata:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>✅ Configurar tracking completo (Meta Pixel, UTM, CRM integrado).</li>
+            <li>✅ Automatizar el flujo de 5 pasos en DM/WhatsApp Business.</li>
+            <li>✅ Lanzar las 3 campañas de pauta (30/50/20) con creatividades validadas.</li>
+            <li>✅ Capacitar al equipo comercial en el protocolo de filtro y cierre de visita.</li>
+            <li>✅ Revisar KPIs semanales y ajustar pujas/segmentación según CPL y % calificado.</li>
+          </ul>
+        </li>
+        
+        <li><strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem;">Impacto a Mediano/Largo Plazo:</strong> Al mantener esta estructura, Century 21 Inova dejará de depender de la aleatoriedad del mercado para construir un <strong style="color: var(--accent-gold-light);">pipeline propietario-comprador autosostenible</strong>, reduciendo el CAC con el tiempo, aumentando el valor de la base de datos y consolidándose como la autoridad referencial en el mercado premium de Zapopan Norte.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--accent-gold); padding-left: 1.5rem; background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(17, 24, 39, 0.6) 100%); text-align: center; padding-top: 2rem; padding-bottom: 2rem;">
+      <p style="font-size: 1.1rem; margin: 0;">
+        ✅ <strong style="color: var(--accent-gold); display: block; margin-bottom: 0.5rem; font-size: 1.2rem;"></strong>
+        <span style="color: var(--text-secondary); display: block; font-size: 0.95rem;"> Junta directiva con equipo comercial.</span>
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Presentación Generada para Century 21 Inova<br>Estrategia de Growth Marketing</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
